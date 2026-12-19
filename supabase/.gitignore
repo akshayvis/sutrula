@@ -1,0 +1,8 @@
+.temp/
+.branches/
+.link.json
+..link.json.*.tmp
+.supabase.lock.*.tmp
+.supabase.lock.lease
+.env*
+!.env.example

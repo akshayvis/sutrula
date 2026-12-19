@@ -1,0 +1,21 @@
+project_id = "sutrula"
+
+[experimental.stack]
+enabled = true
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://127.0.0.1:5173", "http://localhost:5173/reset-password", "http://127.0.0.1:5173/reset-password", "http://localhost:5173/trips/*", "http://127.0.0.1:5173/trips/*"]
+minimum_password_length = 8
+
+[auth.email]
+enable_confirmations = true
+
+[auth.external.google]
+enabled = false
+client_id = ""
+secret = ""
+skip_nonce_check = false
+
+[db.seed]
+enabled = false
