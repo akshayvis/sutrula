@@ -2,11 +2,19 @@
 
 Sutrula is a mobile-friendly travel journal for planning trips and recording the places you visited. The agreed product scope is in [REQUIREMENTS.md](REQUIREMENTS.md).
 
-## First milestone
+**Live app:** [sutrula.onrender.com](https://sutrula.onrender.com/)
 
-The React, TypeScript, and Ionic app is in [web](web). It uses Supabase for email confirmation, password reset, and saving private trips. After signing in, create a trip with a name, destination, and date range. The app opens that trip's itinerary page.
+## Current app
 
-The browser uses the Supabase publishable key. The trip insert supplies only the trip fields. Postgres sets the owner from the signed-in user and applies a row-level policy when anyone reads trips. The [first migration](supabase/migrations/20261217000000_create_private_trips.sql) is the place to see those rules together.
+The deployed React, TypeScript, and Ionic app is in [web](web). It uses Supabase for Google sign-in, email and password accounts, email confirmation, password reset, and private trip data. After signing in, create a trip with a name, destination, and date range, then plan its itinerary by day. You can add, edit, reorder, and remove items. Editing a time can shift subsequent timed items while respecting fixed-time activities.
+
+Each place has an **Open in Google Maps** link. Existing Google Place IDs open the linked place when available. Other links search for the place name and trip destination, so the result may need to be selected in Google Maps. The hosted app does not use an embedded map or place-search API.
+
+Trip owners can create a read-only sharing link from the trip page. Anyone with the link can view the itinerary and planning notes without signing in. The owner can turn sharing off. Trip review, a journal, and photo uploads remain planned for the current app.
+
+The app is hosted as a Render static site with a hosted Supabase project. The public GitHub repository is deployed manually from Render. The site uses the Supabase publishable key, which is intended for client-side use. Keep service-role keys, database passwords, and OAuth client secrets out of the repository and browser code.
+
+The trip insert supplies only the trip fields. Postgres sets the owner from the signed-in user and applies row-level security to private trip data. The [migrations](supabase/migrations) define the access rules, itinerary operations, and sharing functions.
 
 ### Run the web app locally
 
@@ -45,15 +53,15 @@ npx --yes --package=supabase@3.6.0 supabase start --runtime native --preparation
 
 For a hosted Supabase project, use its own callback URL and enable Google in the project's Authentication provider settings. See [Supabase's Google sign-in guide](https://supabase.com/docs/guides/auth/social-sign-in/auth-google).
 
-### Configure place search and itinerary maps
+### Optional local place search and itinerary maps
 
-For local prototyping, obtain a [Google Maps Demo Key](https://developers.google.com/maps/documentation/javascript/demo-key). Keep the key in `web/.env.local` as `VITE_GOOGLE_MAPS_API_KEY` and use `VITE_GOOGLE_MAPS_MAP_ID=DEMO_MAP_ID`. Restart Vite after changing the environment. A production deployment will need its own restricted browser key and map ID.
+The code retains optional Google Places and Maps support for local prototyping. Obtain a [Google Maps Demo Key](https://developers.google.com/maps/documentation/javascript/demo-key), keep it in `web/.env.local` as `VITE_GOOGLE_MAPS_API_KEY`, and use `VITE_GOOGLE_MAPS_MAP_ID=DEMO_MAP_ID`. Restart Vite after changing the environment. The deployed app uses Google Maps links without an API key. A production embedded-map integration would need its own suitable configuration.
 
 In a trip, edit a place item and choose **Search Google Places** to link it to a search result. Sutrula saves the Google Place ID and the user's itinerary title. The map retrieves the location for the selected day or the entire trip when opened. Manual activities and unlinked places stay in the itinerary.
 
 ## Earlier prototype
 
-The original SQLite prototype runs from the repository root. Use Node.js 22.13 or newer.
+The original SQLite prototype is a separate, earlier implementation. Its journal, maps, and sharing features described below are separate from the deployed app. It runs from the repository root. Use Node.js 22.13 or newer.
 
 ```sh
 npm start
