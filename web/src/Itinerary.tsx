@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { supabase, type ItineraryFields, type ItineraryItem, type Trip } from './supabase';
 import { PlacePicker } from './PlacePicker';
 import { ItineraryMap } from './ItineraryMap';
+import { mapsConfigured } from './googleMaps';
 
 const dayHeading = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const dayChip = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
@@ -185,7 +186,7 @@ export function Itinerary({ trip }: { trip: Trip }) {
         {!items && !loadError && <p className="intro" role="status">Loading itinerary…</p>}
         {error && !editing && <p className="message error" role="alert">{error}</p>}
 
-        {items && <ItineraryMap items={items} dayItems={dayItems} />}
+        {items && mapsConfigured && <ItineraryMap items={items} dayItems={dayItems} />}
 
         {editor && <ItemForm key={editor.mode === 'edit' ? editor.item.id : 'new'} days={days} dayItems={dayItems} selectedDate={selectedDate}
           item={editor.mode === 'edit' ? editor.item : undefined} busy={busy} error={error}
@@ -196,9 +197,10 @@ export function Itinerary({ trip }: { trip: Trip }) {
           {dayItems.map((item, index) => (
             <li className="itinerary-item" key={item.id}>
               <div className="item-details">
-                <div className="item-meta">{itemTime(item) && <span className="item-time">{itemTime(item)}</span>}<span>{item.type === 'place' ? 'Place' : 'Activity'}</span>{item.time_locked && <span className="time-locked">Fixed time</span>}{item.google_place_id && <span className="place-linked">✓ On map</span>}</div>
+                <div className="item-meta">{itemTime(item) && <span className="item-time">{itemTime(item)}</span>}<span>{item.type === 'place' ? 'Place' : 'Activity'}</span>{item.time_locked && <span className="time-locked">Fixed time</span>}</div>
                 <h3>{item.title}</h3>
                 {item.planning_notes && <p className="item-notes">{item.planning_notes}</p>}
+                {item.type === 'place' && <a className="maps-link" href={`https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query: `${item.title}, ${trip.destination}`, ...(item.google_place_id ? { query_place_id: item.google_place_id } : {}) })}`} target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>}
               </div>
               <div className="item-actions">
                 <button type="button" disabled={blocked || index === 0} aria-label={`Move ${item.title} up`} onClick={() => void changeOrder(item, -1)}>↑</button>
@@ -275,7 +277,7 @@ function ItemForm({ days, dayItems, selectedDate, item, busy, error, onSave, onC
           <option value="place">Place</option><option value="activity">Activity</option>
         </select></label>
       </div>
-      {type === 'place' && <PlacePicker placeId={placeId} disabled={busy} onChange={setPlaceId} onPending={setPlacePending} />}
+      {type === 'place' && mapsConfigured && <PlacePicker placeId={placeId} disabled={busy} onChange={setPlaceId} onPending={setPlacePending} />}
       <div className="date-fields">
         <label>Start time (optional)<input type="time" name="start_time" value={startTime} onChange={event => setStartTime(event.target.value)} disabled={busy} /></label>
         <label>End time (optional)<input type="time" name="end_time" value={endTime} onChange={event => setEndTime(event.target.value)} disabled={busy} /></label>
