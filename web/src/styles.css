@@ -179,3 +179,19 @@ a { color: var(--accent); text-underline-offset: .19em }
 @media (max-width: 320px) {
   .date-fields { grid-template-columns: 1fr }
 }
+
+.collaboration > .message { max-width: 38rem; margin-top: 10px }
+.collaborator-form { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-top: 12px }
+.collaborator-form label { display: grid; flex: 1 1 14rem; gap: 6px; font-size: .85rem; font-weight: 650 }
+.collaborator-form input { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid #cbc8bc; border-radius: 7px; font-size: 16px; background: #fffefa }
+.collaborator-form button { margin-top: 0 }
+.collaborator-list, .history-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px }
+.collaborator-list li { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; justify-content: space-between; overflow-wrap: anywhere }
+.collaborator-list button { margin: 0 }
+.history-list > li { padding: 12px; border: 1px solid var(--line); border-radius: 8px; overflow-wrap: anywhere }
+.history-list p { line-height: 1.45; font-size: .9rem }
+.history-list time { display: block; margin-top: 4px; color: var(--muted); font-size: .8rem }
+.history-details { margin-top: 8px; font-size: .85rem; line-height: 1.5 }
+.history-details summary { padding: 0; display: list-item; color: var(--accent); cursor: pointer }
+.history-details summary::after { content: none }
+.history-details ul { padding-left: 20px; margin: 8px 0; white-space: pre-wrap }

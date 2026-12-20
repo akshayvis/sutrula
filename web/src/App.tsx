@@ -61,7 +61,7 @@ export function App() {
         ) : session === undefined ? (
           <p className="intro" role="status">Opening Sutrula…</p>
         ) : inWorkspace && session ? (
-          <Trips key={session.user.id} tripId={tripId} />
+          <Trips key={session.user.id} tripId={tripId} userId={session.user.id} />
         ) : (
           <AuthScreen session={session} resetting={resetting} />
         )}

@@ -84,6 +84,7 @@ export function Itinerary({ trip, sharedItems }: { trip: SharedTrip; sharedItems
     setLoadError(false);
     try {
       setItems(await readItems(trip.id));
+      window.dispatchEvent(new CustomEvent('sutrula-itinerary-updated', { detail: trip.id }));
     } catch {
       setLoadError(true);
     }

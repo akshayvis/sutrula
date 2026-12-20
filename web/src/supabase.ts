@@ -30,6 +30,15 @@ export type ItineraryItem = ItineraryFields & {
   position: number;
 };
 export type SharedTrip = Pick<Trip, 'id' | 'title' | 'destination' | 'starts_on' | 'ends_on'>;
+export type TripHistory = {
+  id: number;
+  actor_email: string;
+  action: string;
+  item_title: string;
+  created_at: string;
+  before_items: ItineraryItem[];
+  after_items: ItineraryItem[];
+};
 
 type Database = {
   public: {
@@ -55,6 +64,11 @@ type Database = {
     };
     Views: Record<string, never>;
     Functions: {
+      list_trip_collaborators: { Args: { p_trip_id: string }; Returns: { email: string; added_at: string }[] };
+      add_trip_collaborator: { Args: { p_trip_id: string; p_email: string }; Returns: undefined };
+      remove_trip_collaborator: { Args: { p_trip_id: string; p_email: string }; Returns: undefined };
+      list_trip_history: { Args: { p_trip_id: string }; Returns: TripHistory[] };
+      revert_trip_edit: { Args: { p_trip_id: string; p_history_id: number }; Returns: undefined };
       get_trip_share: { Args: { p_trip_id: string }; Returns: string | null };
       enable_trip_share: { Args: { p_trip_id: string }; Returns: string };
       disable_trip_share: { Args: { p_trip_id: string }; Returns: undefined };

@@ -4,6 +4,7 @@ import { supabase, type Trip, type TripFields } from './supabase';
 import { Itinerary } from './Itinerary';
 import { destinationPhoto, type DestinationPhoto } from './destinationPhotos';
 import { ShareControls } from './Sharing';
+import { Collaboration } from './Collaboration';
 
 const idPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const dateFormat = new Intl.DateTimeFormat(undefined, {
@@ -14,7 +15,7 @@ const dates = (trip: Trip) => dateFormat.formatRange(localDate(trip.starts_on), 
 
 type LoadingState = { status: 'loading' } | { status: 'error' } | { status: 'ready'; trips: Trip[] };
 
-export function Trips({ tripId }: { tripId: string | null }) {
+export function Trips({ tripId, userId }: { tripId: string | null; userId: string }) {
   const [state, setState] = useState<LoadingState>({ status: 'loading' });
   const [creating, setCreating] = useState(false);
 
@@ -54,7 +55,8 @@ export function Trips({ tripId }: { tripId: string | null }) {
           <>
             <h1>{trip.title}</h1>
             <p className="intro">{trip.destination} · {dates(trip)}</p>
-            <ShareControls tripId={trip.id} />
+            {trip.owner_id === userId && <ShareControls tripId={trip.id} />}
+            <Collaboration tripId={trip.id} isOwner={trip.owner_id === userId} />
             <Itinerary key={trip.id} trip={trip} />
           </>
         ) : (
