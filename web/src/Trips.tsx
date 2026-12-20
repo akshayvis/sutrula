@@ -77,7 +77,7 @@ export function Trips({ tripId }: { tripId: string | null }) {
         {!creating && <IonButton className="action" onClick={() => setCreating(true)}>New trip</IonButton>}
       </div>
       {creating && <TripForm onCancel={() => setCreating(false)} />}
-      {state.trips.length > 0 ? (
+      {!creating && state.trips.length > 0 ? (
         <ul className="trip-grid" aria-label="Saved trips">
           {state.trips.map(trip => (
             <TripCard trip={trip} key={trip.id} />

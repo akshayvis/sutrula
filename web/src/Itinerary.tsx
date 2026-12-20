@@ -164,6 +164,7 @@ export function Itinerary({ trip, sharedItems }: { trip: SharedTrip; sharedItems
         <h2 id="itinerary-title">Itinerary</h2>
         <span>{days.length} {days.length === 1 ? 'day' : 'days'}{items ? ` · ${items.length} ${items.length === 1 ? 'item' : 'items'}` : ''}</span>
       </div>
+      <p className="day-scroll-hint">Swipe to see more days <span aria-hidden="true">→</span></p>
       <nav className="itinerary-days" aria-label="Itinerary days">
         {days.map((date, index) => (
           <button key={date} type="button" className="day-button" aria-pressed={date === selectedDate}
@@ -203,12 +204,12 @@ export function Itinerary({ trip, sharedItems }: { trip: SharedTrip; sharedItems
                 {item.planning_notes && <p className="item-notes">{item.planning_notes}</p>}
                 {item.type === 'place' && <a className="maps-link" href={`https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query: `${item.title}, ${trip.destination}`, ...(item.google_place_id ? { query_place_id: item.google_place_id } : {}) })}`} target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>}
               </div>
-              {!sharedItems && <div className="item-actions">
+              {!sharedItems && <details className="item-menu"><summary aria-label={`Actions for ${item.title}`}>Actions <span aria-hidden="true">⌄</span></summary><div className="item-actions">
                 <button type="button" disabled={blocked || index === 0} aria-label={`Move ${item.title} up`} onClick={() => void changeOrder(item, -1)}>↑</button>
                 <button type="button" disabled={blocked || index === dayItems.length - 1} aria-label={`Move ${item.title} down`} onClick={() => void changeOrder(item, 1)}>↓</button>
                 <button type="button" disabled={blocked} aria-label={`Edit ${item.title}`} onClick={() => { setError(''); setEditor({ mode: 'edit', item }); }}>Edit</button>
                 <button type="button" className="remove-item" disabled={blocked} aria-label={`Remove ${item.title}`} onClick={() => void removeItem(item)}>Remove</button>
-              </div>}
+              </div></details>}
             </li>
           ))}
         </ol>

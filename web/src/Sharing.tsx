@@ -32,15 +32,17 @@ export function ShareControls({ tripId }: { tripId: string }) {
     try { await navigator.clipboard.writeText(url); setMessage('Link copied.'); }
     catch { setMessage('Select and copy the link below.'); }
   }
-  return <section className="surface share-panel" aria-label="Share trip">
-    <h2>Share trip</h2>
+  return <details className="share-panel">
+    <summary>Share trip <span>{token ? 'Link active' : 'Create a link'}</span></summary>
+    <div className="share-content">
     {token ? <>
       <p className="intro">Anyone with this link can view the itinerary and its notes.</p>
       <label className="share-url">Share link<input readOnly value={url} onFocus={event => event.currentTarget.select()} /></label>
       <div className="share-actions"><button type="button" onClick={() => void copyLink()}>Copy link</button><button type="button" disabled={busy} onClick={() => void changeShare(false)}>Turn off sharing</button></div>
     </> : <><p className="intro">Create a link for friends to view this itinerary.</p><button type="button" disabled={busy} onClick={() => void changeShare(true)}>Create share link</button></>}
     {message && <p className="intro" role="status">{message}</p>}
-  </section>;
+    </div>
+  </details>;
 }
 
 export function SharedTripPage({ token }: { token: string }) {
@@ -58,6 +60,6 @@ export function SharedTripPage({ token }: { token: string }) {
   }, [token]);
   if (failed) return <p className="message error">The trip could not be loaded. Try again.</p>;
   if (data === undefined) return <p className="intro">Loading trip…</p>;
-  if (!data) return <><h1>Trip unavailable</h1><p className="intro">This link may have been turned off.</p></>;
+  if (!data) return <section className="surface unavailable"><h1>Trip unavailable</h1><p className="intro">This link may have been turned off. Ask the trip owner for a new link.</p><a href="/">Go to Sutrula</a></section>;
   return <><h1>{data.trip.title}</h1><p className="intro">{data.trip.destination} · {data.trip.starts_on} – {data.trip.ends_on}</p><Itinerary trip={data.trip} sharedItems={data.items} /></>;
 }

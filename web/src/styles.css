@@ -32,7 +32,7 @@ a { color: var(--accent); text-underline-offset: .19em }
 .account-page { display: grid; justify-items: center }
 .surface { border-radius: 15px; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 4px 18px #36271c08 }
 .auth-card { display: grid; gap: 16px; width: min(100%, 29rem); padding: clamp(20px, 6vw, 38px) }
-.auth-card h1 { font-size: clamp(2rem, 7vw, 2.8rem) }
+.auth-card h1 { font-size: clamp(1.9rem, 6vw, 2.45rem); line-height: 1.12 }
 .intro { margin-top: 9px; color: var(--muted); font-size: .98rem; line-height: 1.5; overflow-wrap: anywhere }
 .auth-card .intro { margin-top: 0 }
 .social-signin { display: grid; gap: 15px; justify-items: center }
@@ -72,7 +72,8 @@ a { color: var(--accent); text-underline-offset: .19em }
 .trip-form .fields { margin-top: 13px }
 .date-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
 .form-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px }
-.trip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; align-items: start }
+.trip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; align-items: start }
+.trip-grid:has(> :only-child) { grid-template-columns: minmax(0, 26rem) }
 .trip-card { min-width: 0; overflow: hidden; transition: box-shadow .18s, transform .18s }
 .trip-card:hover { box-shadow: 0 9px 25px #36271c19; transform: translateY(-2px) }
 .trip-card-link { display: block; color: var(--ink); text-decoration: none; overflow-wrap: anywhere }
@@ -92,6 +93,7 @@ a { color: var(--accent); text-underline-offset: .19em }
 .itinerary { margin-top: clamp(25px, 5vw, 44px) }
 .itinerary-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 13px }
 .itinerary-heading > span { color: var(--muted); font-size: .88rem }
+.day-scroll-hint { display: none; color: var(--muted); font-size: .78rem; margin-bottom: 5px }
 .itinerary-days { display: flex; gap: 8px; overflow-x: auto; padding: 4px 4px 12px; margin: 0 -4px 7px; scrollbar-width: thin }
 .day-button { display: grid; gap: 5px; flex: 0 0 auto; min-width: 108px; padding: 12px 14px; text-align: left; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer }
 .day-button span { font-size: .76rem; color: var(--muted) }
@@ -112,12 +114,27 @@ a { color: var(--accent); text-underline-offset: .19em }
 .itinerary-item h3 { margin: 5px 0 0; font-size: 1.05rem; font-weight: 650; overflow-wrap: anywhere }
 .item-notes { color: var(--muted); margin-top: 7px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; font-size: .88rem }
 .maps-link { display: inline-block; margin-top: 9px; font-size: .88rem; font-weight: 600 }
-.share-panel { margin: 20px 0; padding: 18px; }
-.share-panel h2 { margin: 0 0 6px; font-size: 1.1rem; }
+.share-panel { margin: 16px 0 0; max-width: 38rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.share-panel summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 15px; color: var(--accent); font-size: .9rem; font-weight: 650; cursor: pointer; list-style: none; }
+.share-panel summary::-webkit-details-marker { display: none }
+.share-panel summary span { color: var(--muted); font-size: .78rem; font-weight: 400 }
+.share-panel summary::after { content: '+'; font-size: 1.2rem; line-height: 1 }
+.share-panel[open] summary::after { content: '−' }
+.share-content { padding: 0 15px 15px; border-top: 1px solid var(--line) }
 .share-url { display: grid; gap: 6px; margin: 12px 0; font-size: .85rem; }
 .share-url input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
 .share-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.share-panel button { padding: 9px 13px; border-radius: 8px; cursor: pointer; }
+.share-panel button { min-height: 44px; margin-top: 10px; padding: 9px 13px; border: 1px solid #c79b8a; border-radius: 8px; background: #fffefa; color: var(--accent); font-weight: 650; cursor: pointer; }
+.share-actions button { margin-top: 0 }
+.unavailable { max-width: 36rem; padding: clamp(22px, 4vw, 36px) }
+.unavailable h1 { font-size: clamp(2rem, 6vw, 2.7rem) }
+.unavailable a { display: inline-block; margin-top: 18px; font-weight: 650 }
+.item-menu { position: relative; }
+.item-menu summary { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 44px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); background: var(--surface); cursor: pointer; font-size: .82rem; font-weight: 650; list-style: none }
+.item-menu summary::-webkit-details-marker { display: none }
+.item-menu[open] { flex-basis: 100% }
+.item-menu[open] summary { justify-content: flex-start; border-color: #c4d5cd }
+.item-menu[open] .item-actions { margin-top: 8px }
 .item-actions { display: flex; flex-wrap: wrap; gap: 5px; align-items: center }
 .item-actions button { min-width: 42px; min-height: 44px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); background: transparent; cursor: pointer; font-size: .82rem; font-weight: 650 }
 .item-actions button:disabled { color: #aaa99e; cursor: default }
@@ -153,7 +170,12 @@ a { color: var(--accent); text-underline-offset: .19em }
 .itinerary-day > .message { margin-bottom: 14px }
 .back { display: inline-block; margin-bottom: 14px; padding: 8px 0; font-size: .9rem; font-weight: 650 }
 
-@media (max-width: 380px) {
+@media (max-width: 600px) {
+  .day-scroll-hint { display: block }
+  .itinerary-item { gap: 8px }
+  .item-menu:not([open]) { margin-left: auto }
+  .item-menu summary { min-height: 40px }
+}
+@media (max-width: 320px) {
   .date-fields { grid-template-columns: 1fr }
-  .item-actions { width: 100% }
 }
