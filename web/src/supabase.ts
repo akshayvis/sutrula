@@ -29,6 +29,7 @@ export type ItineraryItem = ItineraryFields & {
   trip_id: string;
   position: number;
 };
+export type SharedTrip = Pick<Trip, 'id' | 'title' | 'destination' | 'starts_on' | 'ends_on'>;
 
 type Database = {
   public: {
@@ -54,6 +55,10 @@ type Database = {
     };
     Views: Record<string, never>;
     Functions: {
+      get_trip_share: { Args: { p_trip_id: string }; Returns: string | null };
+      enable_trip_share: { Args: { p_trip_id: string }; Returns: string };
+      disable_trip_share: { Args: { p_trip_id: string }; Returns: undefined };
+      read_shared_trip: { Args: { p_token: string }; Returns: { trip: SharedTrip; items: ItineraryItem[] } | null };
       save_itinerary_item: {
         Args: {
           p_trip_id: string;

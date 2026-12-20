@@ -112,6 +112,12 @@ a { color: var(--accent); text-underline-offset: .19em }
 .itinerary-item h3 { margin: 5px 0 0; font-size: 1.05rem; font-weight: 650; overflow-wrap: anywhere }
 .item-notes { color: var(--muted); margin-top: 7px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; font-size: .88rem }
 .maps-link { display: inline-block; margin-top: 9px; font-size: .88rem; font-weight: 600 }
+.share-panel { margin: 20px 0; padding: 18px; }
+.share-panel h2 { margin: 0 0 6px; font-size: 1.1rem; }
+.share-url { display: grid; gap: 6px; margin: 12px 0; font-size: .85rem; }
+.share-url input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
+.share-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.share-panel button { padding: 9px 13px; border-radius: 8px; cursor: pointer; }
 .item-actions { display: flex; flex-wrap: wrap; gap: 5px; align-items: center }
 .item-actions button { min-width: 42px; min-height: 44px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); background: transparent; cursor: pointer; font-size: .82rem; font-weight: 650 }
 .item-actions button:disabled { color: #aaa99e; cursor: default }

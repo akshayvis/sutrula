@@ -1,6 +1,6 @@
 import { IonButton } from '@ionic/react';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { supabase, type ItineraryFields, type ItineraryItem, type Trip } from './supabase';
+import { supabase, type ItineraryFields, type ItineraryItem, type SharedTrip } from './supabase';
 import { PlacePicker } from './PlacePicker';
 import { ItineraryMap } from './ItineraryMap';
 import { mapsConfigured } from './googleMaps';
@@ -13,7 +13,7 @@ function asDate(date: string) {
   return new Date(`${date}T00:00:00Z`);
 }
 
-function tripDays(trip: Trip) {
+function tripDays(trip: SharedTrip) {
   const days: string[] = [];
   const date = asDate(trip.starts_on);
   const end = asDate(trip.ends_on);
@@ -60,8 +60,8 @@ async function readItems(tripId: string, signal?: AbortSignal) {
 
 type Editor = { mode: 'new' } | { mode: 'edit'; item: ItineraryItem };
 
-export function Itinerary({ trip }: { trip: Trip }) {
-  const [items, setItems] = useState<ItineraryItem[] | null>(null);
+export function Itinerary({ trip, sharedItems }: { trip: SharedTrip; sharedItems?: ItineraryItem[] }) {
+  const [items, setItems] = useState<ItineraryItem[] | null>(sharedItems ?? null);
   const [selectedDate, setSelectedDate] = useState(trip.starts_on);
   const [editor, setEditor] = useState<Editor | null>(null);
   const [busy, setBusy] = useState(false);
@@ -70,6 +70,7 @@ export function Itinerary({ trip }: { trip: Trip }) {
   const days = tripDays(trip);
 
   useEffect(() => {
+    if (sharedItems) { setItems(sharedItems); return; }
     const controller = new AbortController();
     readItems(trip.id, controller.signal).then(data => {
       if (!controller.signal.aborted) setItems(data);
@@ -77,7 +78,7 @@ export function Itinerary({ trip }: { trip: Trip }) {
       if (!controller.signal.aborted) setLoadError(true);
     });
     return () => controller.abort();
-  }, [trip.id]);
+  }, [trip.id, sharedItems]);
 
   async function refreshItems() {
     setLoadError(false);
@@ -179,7 +180,7 @@ export function Itinerary({ trip }: { trip: Trip }) {
             <h2>{dayHeading.format(asDate(selectedDate))}</h2>
             <p className="intro">{dayItems.length} {dayItems.length === 1 ? 'item' : 'items'} planned</p>
           </div>
-          {!editing && <IonButton className="action" disabled={blocked || !items} onClick={() => { setError(''); setEditor({ mode: 'new' }); }}>+ Add item</IonButton>}
+          {!sharedItems && !editing && <IonButton className="action" disabled={blocked || !items} onClick={() => { setError(''); setEditor({ mode: 'new' }); }}>+ Add item</IonButton>}
         </div>
 
         {loadError && <div className="message error" role="alert">The itinerary could not be loaded. <button className="text-button" onClick={() => void refreshItems()}>Retry</button></div>}
@@ -202,12 +203,12 @@ export function Itinerary({ trip }: { trip: Trip }) {
                 {item.planning_notes && <p className="item-notes">{item.planning_notes}</p>}
                 {item.type === 'place' && <a className="maps-link" href={`https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query: `${item.title}, ${trip.destination}`, ...(item.google_place_id ? { query_place_id: item.google_place_id } : {}) })}`} target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>}
               </div>
-              <div className="item-actions">
+              {!sharedItems && <div className="item-actions">
                 <button type="button" disabled={blocked || index === 0} aria-label={`Move ${item.title} up`} onClick={() => void changeOrder(item, -1)}>↑</button>
                 <button type="button" disabled={blocked || index === dayItems.length - 1} aria-label={`Move ${item.title} down`} onClick={() => void changeOrder(item, 1)}>↓</button>
                 <button type="button" disabled={blocked} aria-label={`Edit ${item.title}`} onClick={() => { setError(''); setEditor({ mode: 'edit', item }); }}>Edit</button>
                 <button type="button" className="remove-item" disabled={blocked} aria-label={`Remove ${item.title}`} onClick={() => void removeItem(item)}>Remove</button>
-              </div>
+              </div>}
             </li>
           ))}
         </ol>

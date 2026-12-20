@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { supabase, type Trip, type TripFields } from './supabase';
 import { Itinerary } from './Itinerary';
 import { destinationPhoto, type DestinationPhoto } from './destinationPhotos';
+import { ShareControls } from './Sharing';
 
 const idPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const dateFormat = new Intl.DateTimeFormat(undefined, {
@@ -53,6 +54,7 @@ export function Trips({ tripId }: { tripId: string | null }) {
           <>
             <h1>{trip.title}</h1>
             <p className="intro">{trip.destination} · {dates(trip)}</p>
+            <ShareControls tripId={trip.id} />
             <Itinerary key={trip.id} trip={trip} />
           </>
         ) : (
