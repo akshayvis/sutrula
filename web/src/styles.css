@@ -193,7 +193,7 @@ a { color: var(--accent); text-underline-offset: .19em }
 .history-list time { display: block; margin-top: 4px; color: var(--muted); font-size: .8rem }
 .history-details { margin-top: 8px; font-size: .85rem; line-height: 1.5 }
 .history-details summary { padding: 0; display: list-item; color: var(--accent); cursor: pointer }
-.history-details summary::after { content: none }
+.share-panel[open] .history-details summary::after { content: none }
 .history-details ul { padding-left: 20px; margin: 8px 0; white-space: pre-wrap }
 
 .wishlist { margin-top: clamp(25px, 5vw, 44px) }

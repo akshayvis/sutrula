@@ -83,7 +83,11 @@ export function Itinerary({ trip, sharedItems }: { trip: SharedTrip; sharedItems
   useEffect(() => {
     if (sharedItems) return;
     function onWishlistScheduled(event: Event) {
-      if ((event as CustomEvent<string>).detail === trip.id) void refreshItems();
+      const detail = (event as CustomEvent<{ tripId: string; date: string }>).detail;
+      if (detail.tripId === trip.id) {
+        setSelectedDate(detail.date);
+        void refreshItems();
+      }
     }
     window.addEventListener('sutrula-wishlist-scheduled', onWishlistScheduled);
     return () => window.removeEventListener('sutrula-wishlist-scheduled', onWishlistScheduled);

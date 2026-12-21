@@ -73,7 +73,7 @@ export function Wishlist({ trip }: { trip: SharedTrip }) {
       if (problem) throw problem;
       setScheduling(null);
       await load();
-      window.dispatchEvent(new CustomEvent('sutrula-wishlist-scheduled', { detail: trip.id }));
+      window.dispatchEvent(new CustomEvent('sutrula-wishlist-scheduled', { detail: { tripId: trip.id, date: String(fields.get('day')) } }));
     } catch (problem) {
       const message = problem && typeof problem === 'object' && 'message' in problem ? String(problem.message) : '';
       setError(message.includes('already on the itinerary') ? message : 'Could not add this item to the itinerary. Try again.');
