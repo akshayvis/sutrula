@@ -5,6 +5,7 @@ import { Itinerary } from './Itinerary';
 import { destinationPhoto, type DestinationPhoto } from './destinationPhotos';
 import { ShareControls } from './Sharing';
 import { Collaboration } from './Collaboration';
+import { Wishlist } from './Wishlist';
 
 const idPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const dateFormat = new Intl.DateTimeFormat(undefined, {
@@ -57,6 +58,7 @@ export function Trips({ tripId, userId }: { tripId: string | null; userId: strin
             <p className="intro">{trip.destination} · {dates(trip)}</p>
             {trip.owner_id === userId && <ShareControls tripId={trip.id} />}
             <Collaboration tripId={trip.id} isOwner={trip.owner_id === userId} />
+            <Wishlist trip={trip} />
             <Itinerary key={trip.id} trip={trip} />
           </>
         ) : (

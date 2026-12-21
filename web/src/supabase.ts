@@ -28,16 +28,19 @@ export type ItineraryItem = ItineraryFields & {
   id: string;
   trip_id: string;
   position: number;
+  wishlist_item_id?: string | null;
 };
 export type SharedTrip = Pick<Trip, 'id' | 'title' | 'destination' | 'starts_on' | 'ends_on'>;
+export type WishlistItem = { id: string; trip_id: string; title: string; type: 'place' | 'activity'; notes: string; created_at: string; added: boolean };
+export type HistoryItem = Partial<ItineraryItem> & { id: string; title: string; notes?: string };
 export type TripHistory = {
   id: number;
   actor_email: string;
   action: string;
   item_title: string;
   created_at: string;
-  before_items: ItineraryItem[];
-  after_items: ItineraryItem[];
+  before_items: HistoryItem[];
+  after_items: HistoryItem[];
 };
 
 type Database = {
@@ -64,6 +67,10 @@ type Database = {
     };
     Views: Record<string, never>;
     Functions: {
+      list_trip_wishlist: { Args: { p_trip_id: string }; Returns: WishlistItem[] };
+      save_wishlist_item: { Args: { p_trip_id: string; p_id: string | null; p_title: string; p_type: WishlistItem['type']; p_notes: string }; Returns: string };
+      delete_wishlist_item: { Args: { p_trip_id: string; p_id: string }; Returns: undefined };
+      schedule_wishlist_item: { Args: { p_trip_id: string; p_id: string; p_date: string; p_start: string | null; p_end: string | null }; Returns: string };
       list_trip_collaborators: { Args: { p_trip_id: string }; Returns: { email: string; added_at: string }[] };
       add_trip_collaborator: { Args: { p_trip_id: string; p_email: string }; Returns: undefined };
       remove_trip_collaborator: { Args: { p_trip_id: string; p_email: string }; Returns: undefined };

@@ -80,6 +80,15 @@ export function Itinerary({ trip, sharedItems }: { trip: SharedTrip; sharedItems
     return () => controller.abort();
   }, [trip.id, sharedItems]);
 
+  useEffect(() => {
+    if (sharedItems) return;
+    function onWishlistScheduled(event: Event) {
+      if ((event as CustomEvent<string>).detail === trip.id) void refreshItems();
+    }
+    window.addEventListener('sutrula-wishlist-scheduled', onWishlistScheduled);
+    return () => window.removeEventListener('sutrula-wishlist-scheduled', onWishlistScheduled);
+  }, [trip.id, sharedItems]);
+
   async function refreshItems() {
     setLoadError(false);
     try {

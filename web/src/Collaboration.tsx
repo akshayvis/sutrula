@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { supabase, type ItineraryItem, type TripHistory } from './supabase';
+import { supabase, type HistoryItem, type TripHistory } from './supabase';
 
 type Collaborator = { email: string; added_at: string };
 
@@ -114,9 +114,9 @@ export function Collaboration({ tripId, isOwner }: { tripId: string; isOwner: bo
   </section>;
 }
 
-const labels: Partial<Record<keyof ItineraryItem, string>> = {
+const labels: Partial<Record<keyof HistoryItem, string>> = {
   title: 'Title', planned_date: 'Day', type: 'Type', start_time: 'Start', end_time: 'End',
-  position: 'Order', planning_notes: 'Notes', google_place_id: 'Google place', time_locked: 'Time locked',
+  position: 'Order', planning_notes: 'Notes', notes: 'Notes', google_place_id: 'Google place', time_locked: 'Time locked',
 };
 
 function ChangeDetails({ change }: { change: TripHistory }) {
@@ -126,13 +126,13 @@ function ChangeDetails({ change }: { change: TripHistory }) {
   const differences = [...ids].flatMap(id => {
     const previous = before.get(id);
     const current = after.get(id);
-    const describe = (item: ItineraryItem) => (Object.keys(labels) as (keyof ItineraryItem)[])
-      .filter(key => item[key] !== null && item[key] !== '')
+    const describe = (item: HistoryItem) => (Object.keys(labels) as (keyof HistoryItem)[])
+      .filter(key => item[key] !== undefined && item[key] !== null && item[key] !== '')
       .map(key => `${labels[key]}: ${String(item[key])}`).join(' · ');
     if (!previous && current) return [`Added ${describe(current)}`];
     if (!current && previous) return [`Removed ${describe(previous)}`];
     if (!previous || !current) return [];
-    return (Object.keys(labels) as (keyof ItineraryItem)[]).flatMap(key => {
+    return (Object.keys(labels) as (keyof HistoryItem)[]).flatMap(key => {
       if (previous[key] === current[key]) return [];
       const display = (value: unknown) => value === null || value === '' ? '—' : String(value);
       return [`${previous.title} · ${labels[key]}: ${display(previous[key])} → ${display(current[key])}`];

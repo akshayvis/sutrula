@@ -195,3 +195,22 @@ a { color: var(--accent); text-underline-offset: .19em }
 .history-details summary { padding: 0; display: list-item; color: var(--accent); cursor: pointer }
 .history-details summary::after { content: none }
 .history-details ul { padding-left: 20px; margin: 8px 0; white-space: pre-wrap }
+
+.wishlist { margin-top: clamp(25px, 5vw, 44px) }
+.wishlist-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 14px }
+.wishlist-heading .intro { margin-top: 4px; font-size: .9rem }
+.wishlist button { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 13px; background: var(--surface); color: var(--ink); font-size: .85rem; font-weight: 650; cursor: pointer }
+.wishlist button:disabled { opacity: .55; cursor: default }
+.wishlist button.wishlist-primary { color: #fff9f1; background: var(--accent); border-color: var(--accent) }
+.wishlist-empty { padding: 16px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: .9rem; line-height: 1.4 }
+.wishlist-form { max-width: 38rem; padding: 18px; margin: 12px 0 }
+.wishlist-form h3 { margin: 0; font-size: 1.05rem }
+.wishlist-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); align-items: start; gap: 12px; margin: 0; padding: 0; list-style: none }
+.wishlist-item { min-width: 0; padding: 15px }
+.wishlist-item-heading { display: flex; align-items: start; justify-content: space-between; gap: 10px }
+.wishlist-item h3 { margin: 4px 0 0; font-size: 1.02rem; overflow-wrap: anywhere }
+.wishlist-type { color: var(--muted); font-size: .78rem }
+.wishlist-added { border-radius: 20px; padding: 5px 9px; color: #1d5b57; background: #e2efe8; font-size: .75rem; font-weight: 650; white-space: nowrap }
+.wishlist-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px }
+.wishlist-schedule { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px }
+.wishlist-schedule .wishlist-actions { margin-top: 0 }
