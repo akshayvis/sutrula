@@ -49,6 +49,65 @@ function shiftLabel(minutes: number) {
   return `${duration} ${minutes > 0 ? 'later' : 'earlier'}`;
 }
 
+const januaryFirstOptions = [
+  {
+    id: 'midday',
+    label: 'Plan A',
+    title: '12:15 PM swamp tour',
+    summary: 'Swamp first, then New Orleans for food and exploring.',
+    stops: [
+      ['10:45 AM', 'Leave Waveland Airbnb'],
+      ['11:45 AM', 'Swamp tour check-in'],
+      ['12:15–2:15 PM', 'Honey Island Swamp tour'],
+      ['3:00–7:00 PM', 'New Orleans food and relaxed exploring'],
+      ['7:00 PM', 'Return to Waveland Airbnb'],
+    ],
+  },
+  {
+    id: 'afternoon',
+    label: 'Plan B',
+    title: '2:45 PM swamp tour',
+    summary: 'A slower morning, then the swamp before an evening in New Orleans.',
+    stops: [
+      ['1:15 PM', 'Leave Waveland Airbnb'],
+      ['2:15 PM', 'Swamp tour check-in'],
+      ['2:45–4:45 PM', 'Honey Island Swamp tour'],
+      ['5:30–9:00 PM', 'New Orleans food and relaxed exploring'],
+      ['9:00 PM', 'Return to Waveland Airbnb'],
+    ],
+  },
+] as const;
+
+function DayPlanOptions({ date }: { date: string }) {
+  const [selected, setSelected] = useState<(typeof januaryFirstOptions)[number]['id']>('midday');
+  if (date !== '2027-01-01') return null;
+  const option = januaryFirstOptions.find(item => item.id === selected) ?? januaryFirstOptions[0];
+  return (
+    <section className="day-plan-options" aria-labelledby="day-plan-options-title">
+      <div className="day-plan-options-heading">
+        <div>
+          <h3 id="day-plan-options-title">January 1 plan options</h3>
+          <p className="intro">Choose the swamp-tour timing that fits the group’s energy.</p>
+        </div>
+      </div>
+      <div className="day-plan-tabs" role="tablist" aria-label="January 1 plan options">
+        {januaryFirstOptions.map(item => (
+          <button key={item.id} type="button" role="tab" aria-selected={item.id === selected}
+            className={item.id === selected ? 'day-plan-tab active' : 'day-plan-tab'} onClick={() => setSelected(item.id)}>
+            <span>{item.label}</span><strong>{item.title}</strong>
+          </button>
+        ))}
+      </div>
+      <div className="day-plan-option-panel" role="tabpanel">
+        <p className="day-plan-option-summary">{option.summary}</p>
+        <ol className="day-plan-option-list">
+          {option.stops.map(([time, title]) => <li key={`${time}-${title}`}><span>{time}</span><strong>{title}</strong></li>)}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
 async function readItems(tripId: string, signal?: AbortSignal) {
   if (!supabase) throw new Error('Supabase is unavailable');
   const query = supabase.from('itinerary_items').select('*').eq('trip_id', tripId)
@@ -203,6 +262,8 @@ export function Itinerary({ trip, sharedItems }: { trip: SharedTrip; sharedItems
         {error && !editing && <p className="message error" role="alert">{error}</p>}
 
         {items && mapsConfigured && <ItineraryMap items={items} dayItems={dayItems} />}
+
+        <DayPlanOptions date={selectedDate} />
 
         {editor && <ItemForm key={editor.mode === 'edit' ? editor.item.id : 'new'} days={days} dayItems={dayItems} selectedDate={selectedDate}
           item={editor.mode === 'edit' ? editor.item : undefined} busy={busy} error={error}

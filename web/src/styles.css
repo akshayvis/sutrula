@@ -102,6 +102,19 @@ a { color: var(--accent); text-underline-offset: .19em }
 .day-button[aria-pressed="true"] span { color: #e0ede8 }
 .day-button:disabled { cursor: default; opacity: .72 }
 .itinerary-day { padding: clamp(15px, 4vw, 30px) }
+.day-plan-options { margin: 18px 0; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper) }
+.day-plan-options-heading h3 { margin: 0 0 3px; font-size: 1.05rem }
+.day-plan-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px }
+.day-plan-tab { display: grid; gap: 3px; text-align: left; padding: 11px 12px; border: 1px solid var(--line); border-radius: 11px; background: transparent; color: inherit; cursor: pointer }
+.day-plan-tab span { color: var(--muted); font-size: .76rem; text-transform: uppercase; letter-spacing: .06em }
+.day-plan-tab strong { font-size: .9rem }
+.day-plan-tab.active { border-color: var(--ink); background: var(--ink); color: var(--paper) }
+.day-plan-tab.active span { color: rgba(255,255,255,.72) }
+.day-plan-option-panel { margin-top: 12px; padding: 12px; border-radius: 11px; background: var(--wash) }
+.day-plan-option-summary { margin: 0 0 10px; color: var(--muted) }
+.day-plan-option-list { list-style: none; display: grid; gap: 7px; margin: 0; padding: 0 }
+.day-plan-option-list li { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: baseline; font-size: .9rem }
+.day-plan-option-list span { color: var(--muted); font-variant-numeric: tabular-nums }
 .day-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px }
 .day-heading .intro { margin-top: 4px; font-size: .87rem }
 .itinerary-empty { padding: 16px 0; color: var(--muted); font-size: .95rem }
